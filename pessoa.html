@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Aniversário Raquel 💖</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+    margin:0;
+    overflow-x:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(to bottom,#180611,#44152f,#ffb6d9);
+    color:white;
+}
+
+/* estrelas */
+
+.star{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:piscar 2s infinite;
+}
+
+@keyframes piscar{
+    0%{opacity:0.2;}
+    50%{opacity:1;}
+    100%{opacity:0.2;}
+}
+
+/* corações */
+
+.heart{
+    position:absolute;
+    color:#ff5fa2;
+    animation:subir linear infinite;
+    opacity:0.7;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(100vh);
+    }
+
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+/* botão */
+
+.nextBtn{
+    padding:18px 50px;
+    border:none;
+    border-radius:999px;
+    background:linear-gradient(to right,#ff4d94,#ff6699);
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:50px;
+    box-shadow:0 0 30px rgba(255,105,180,0.7);
+}
+
+.nextBtn:hover{
+    transform:scale(1.08);
+}
+
+/* telas */
+
+.screen{
+    min-height:100vh;
+    width:100%;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    padding:40px 20px;
+    text-align:center;
+}
+
+.active{
+    display:flex;
+}
+
+/* cards */
+
+.card{
+    width:100%;
+    max-width:1100px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:40px;
+    padding:50px;
+    box-shadow:0 0 40px rgba(255,105,180,0.25);
+    text-align:center;
+}
+
+.screen{
+    animation:cinema 1.5s ease;
+}
+
+@keyframes cinema{
+
+    from{
+        opacity:0;
+        transform:
+        scale(1.05)
+        translateY(50px);
+        filter:blur(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:
+        scale(1)
+        translateY(0);
+        filter:blur(0);
+    }
+}
+
+/* animação */
+
+.fade{
+    animation:fade 1s;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.typing{
+    overflow:hidden;
+    white-space:nowrap;
+    animation:typing 4s steps(40,end);
+}
+
+@keyframes typing{
+    from{
+        width:0;
+    }
+
+    to{
+        width:100%;
+    }
+    
+}
+
+/* fundo animado */
+body{
+    background-size:400% 400%;
+    animation:fundoAnimado 15s ease infinite;
+}
+
+@keyframes fundoAnimado{
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* brilho no nome */
+.glowText{
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:
+        0 0 10px #ff69b4,
+        0 0 20px #ff69b4;
+    }
+
+    to{
+        text-shadow:
+        0 0 20px #ff69b4,
+        0 0 40px #ff1493,
+        0 0 80px #ff69b4;
+    }
+}
+
+/* cards mais bonitos */
+.card{
+    transition:0.5s;
+}
+
+.card:hover{
+    transform:scale(1.02);
+    box-shadow:
+    0 0 40px rgba(255,105,180,0.5),
+    0 0 90px rgba(255,105,180,0.3);
+}
+
+/* botão mais lindo */
+.nextBtn{
+    position:relative;
+    overflow:hidden;
+}
+
+.nextBtn::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.3);
+    transform:skewX(-25deg);
+    transition:0.7s;
+}
+
+.nextBtn:hover::before{
+    left:120%;
+}
+
+/* fogos */
+.fireworks{
+    animation:fogos 1.5s infinite;
+}
+
+@keyframes fogos{
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.15);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* flutuação */
+.float{
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TELA 1 -->
+<section class="screen active fade" id="screen1">
+
+    <div class="card">
+    
+        <h1 class="text-6xl md:text-8xl font-black text-pink-300">
+            Feliz 14 Anos
+        </h1>
+
+        <h2 class="text-5xl md:text-7xl font-black text-rose-300 mt-8 glowText">
+            Raquel 💖
+        </h2>
+
+        <p class="mt-14 text-2xl md:text-4xl leading-relaxed text-pink-100 font-semibold text-center">
+            Hoje não é apenas mais um dia...
+            <br><br>
+
+            Hoje o mundo comemora o nascimento
+            de uma garota incrível,
+            especial e inesquecível ✨
+        </p>
+
+        <button class="nextBtn" onclick="nextScreen(2)">
+            Continuar 💕
+        </button>
+
+    </div>
+
+</section>
+
+<!-- TELA 2 -->
+<section class="screen fade" id="screen2">
+
+    <div class="card">
+
+        <h1 class="text-5xl md:text-7xl font-black text-pink-300">
+            Uma menina rara 🌸
+        </h1>
+
+        <p class="mt-12 text-2xl md:text-4xl leading-relaxed text-pink-50 text-center">
+
+            Você tem um brilho diferente...
+            daqueles que conseguem deixar tudo mais bonito.
+            <br><br>
+
+            Seu sorriso ilumina,
+            sua presença acalma
+            e seu jeito faz qualquer momento se tornar especial.
+            <br><br>
+
+            Pessoas como você são difíceis de encontrar 💖
+
+        </p>
+    <div class="flex flex-col items-center justify-center w-full mt-12">
+
+    <!-- FOTO -->
+    <img 
+    src="raquel.jpeg"
+    class="w-[320px] md:w-[420px]
+    rounded-[40px]
+    border-[6px] border-pink-300
+    shadow-[0_0_60px_rgba(255,105,180,0.8)]
+    object-cover
+    float">
+
+    <!-- BOTÃO -->
+    <button class="nextBtn mt-12" onclick="nextScreen(3)">
+        Próxima Mensagem 💖
+    </button>
+
+</div>
+        
+    </div>
+    
+
+</section>
+
+<!-- TELA 3 -->
+<section class="screen fade" id="screen3">
+
+    <div class="card">
+
+        <h1 class="text-5xl md:text-7xl font-black text-rose-300">
+            Seus 14 anos 🎉
+        </h1>
+
+        <p class="mt-12 text-2xl md:text-4xl leading-relaxed text-pink-50 text-center">
+
+            Que essa nova fase da sua vida venha cheia de felicidade,
+            sonhos realizados,
+            momentos inesquecíveis
+            e muitos motivos para sorrir.
+            <br><br>
+
+            Você merece viver coisas lindas,
+            porque pessoas especiais merecem o melhor da vida ✨
+
+        </p>
+
+        <button class="nextBtn" onclick="nextScreen(4)">
+            Ver Surpresa 🎂
+        </button>
+
+    </div>
+
+</section>
+
+<!-- TELA FINAL -->
+<section class="screen fade" id="screen4">
+
+    <div class="w-full flex flex-col items-center justify-center text-center">
+
+        <h1 class="text-6xl md:text-8xl font-black text-pink-200 mb-24">
+            Feliz Aniversário 💖
+        </h1>
+
+      <!-- SUBSTITUA TODO O BOLO POR ESSE -->
+    <img src="bolo.png"
+    class="w-[850px] drop-shadow-[0_0_80px_rgba(255,192,203,0.5)]">
+
+<div class="mt-20 flex flex-col items-center justify-center text-center">
+
+    <!-- LINHA BRILHANTE -->
+<div class="w-[80%] h-[2px] bg-gradient-to-r from-transparent via-pink-300 to-transparent opacity-70 mt-20 mb-16"></div>
+
+<!-- FRASE FINAL -->
+<div class="max-w-6xl text-center px-10">
+
+    <h1 class="text-6xl md:text-8xl font-black text-pink-200 glowText">
+        Para Raquel 💖
+    </h1>
+
+    <p class="mt-12 text-3xl md:text-5xl leading-relaxed text-pink-100 font-semibold italic">
+
+        “Talvez hoje seja o seu aniversário...
+        <br><br>
+
+        mas quem ganhou o presente fui eu,
+        por poder conhecer alguém tão especial quanto você.”
+        
+    </p>
+
+</div>
+
+<!-- brilho suave -->
+<div class="mt-20 flex gap-6">
+
+    <div class="w-4 h-4 bg-pink-300 rounded-full blur-[2px] animate-pulse"></div>
+
+    <div class="w-5 h-5 bg-rose-300 rounded-full blur-[2px] animate-pulse"></div>
+
+    <div class="w-4 h-4 bg-pink-200 rounded-full blur-[2px] animate-pulse"></div>
+
+</div>
+</div>
+        <p class="mt-24 text-3xl md:text-5xl max-w-5xl leading-relaxed text-pink-100 font-bold italic text-center">
+            “Você é uma dessas pessoas raras
+            que conseguem deixar tudo mais bonito apenas existindo.” 💕
+        </p>
+
+    </div>
+
+<button class="nextBtn" onclick="mostrarCarta()">
+Abrir Carta 💌
+</button>
+   
+<div id="carta" style="display:none;" class="mt-10 card max-w-4xl">
+    <h1 class="text-5xl font-black text-pink-300">
+        Uma última coisa...
+    </h1>
+
+    <p class="mt-10 text-5xl leading-relaxed text-pink-100 italic">
+
+        Você não imagina o quanto consegue deixar o mundo mais bonito só por existir 💖
+        <br><br>
+
+        Seu sorriso tem algo diferente.
+        Sua presença muda tudo ao redor.
+        <br><br>
+
+        E sinceramente...
+        conhecer você foi uma das coisas mais especiais que aconteceram 💖
+
+    </p>
+    <p class="mt-32 text-pink-300 text-xl italic tracking-[5px] uppercase">
+        FEITO COM CARINHO ESPECIALMENTE PRA VOCÊ 💖
+    </p>
+</div>
+
+</section>
+
+<script>
+
+/* estrelas */
+
+for(let i=0;i<90;i++){
+
+    let star=document.createElement('div');
+
+    star.className='star';
+
+    star.style.left=Math.random()*100+'%';
+
+    star.style.top=Math.random()*100+'%';
+
+    star.style.animationDelay=Math.random()*3+'s';
+
+    document.body.appendChild(star);
+}
+
+/* corações */
+
+for(let i=0;i<35;i++){
+
+    let heart=document.createElement('div');
+
+    heart.className='heart';
+
+    heart.innerHTML='💖';
+
+    heart.style.left=Math.random()*100+'%';
+
+    heart.style.fontSize=(15+Math.random()*35)+'px';
+
+    heart.style.animationDuration=(4+Math.random()*6)+'s';
+
+    document.body.appendChild(heart);
+}
+
+/* troca telas */
+
+function nextScreen(number){
+
+    document.querySelectorAll('.screen').forEach(screen=>{
+        screen.classList.remove('active');
+    });
+
+    document.getElementById('screen'+number).classList.add('active');
+}
+
+function mostrarCarta(){
+
+    document.getElementById("carta").style.display="block";
+   
+}
+</script>
+
+</body>
+</html>
